@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="foo()">Добавить число</button>
+    <script>
+        const randomNumbers = [];
+
+for (let i = 0; i < 30; i++) {
+    randomNumbers.push(Math.floor(Math.random() * 100));
+}
+        function createTable(){
+            let table = document.createElement("table")
+            table.id = "table1"
+            table.style.border = "1px solid black"
+            let counter = 0
+            for (let i = 0; i<5; i++){
+                let tr = document.createElement("tr")
+                table.appendChild(tr)
+                for(let j = 0; j<6; j++){
+                    let td = document.createElement("td")
+                    td.textContent = randomNumbers[counter]
+                    td.style.border = "1px solid black"
+                    if(randomNumbers[counter] >= 50){
+                        td.style.backgroundColor = "orange"
+                    }
+                    tr.appendChild(td)
+                    counter++
+                }
+            }
+            document.body.appendChild(table)
+        }
+    createTable()
+    function foo(){
+        const table = document.getElementById("table1")
+        const cell = document.getElementsByTagName("td")
+        const rndCell = Math.floor(Math.random() * 31)
+        for(let i =0; i<cell.length; i++){
+            if(i == rndCell){
+            const rnd = Math.floor(Math.random() * 100)
+            cell[i].textContent = rnd
+            cell[i].style.backgroundColor = "black"
+            cell[i].style.color = "white"
+            }
+        }
+    }
+    </script>
+</body>
+</html>
